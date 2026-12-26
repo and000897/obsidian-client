@@ -3,62 +3,310 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Obsidian Client — Визуалы для Minecraft 1.21.4</title>
+    <title>Obsidian Client — Визуалы нового поколения</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
-        body { background-color: #0b0b10; color: #ffffff; line-height: 1.6; }
-        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 10%; background: rgba(15, 15, 22, 0.9); border-bottom: 1px solid #1f1f2e; }
-        .logo { font-size: 24px; font-weight: bold; color: #a855f7; text-transform: uppercase; letter-spacing: 2px; }
-        .btn { background: linear-gradient(90deg, #9333ea, #6366f1); color: white; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: bold; transition: 0.3s; display: inline-block; box-shadow: 0 0 15px rgba(147, 51, 234, 0.4); }
-        .btn:hover { transform: translateY(-2px); box-shadow: 0 0 25px rgba(147, 51, 234, 0.7); }
-        .hero { text-align: center; padding: 100px 10% 60px; background: radial-gradient(circle at top, #1e1338 0%, #0b0b10 70%); }
-        .hero h1 { font-size: 48px; margin-bottom: 15px; }
-        .hero span { color: #a855f7; }
-        .hero p { color: #a1a1aa; font-size: 18px; max-width: 600px; margin: 0 auto 30px; }
-        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; padding: 40px 10%; }
-        .card { background: #13131c; padding: 25px; border-radius: 12px; border: 1px solid #222233; }
-        .card h3 { color: #c084fc; margin-bottom: 10px; }
-        .card p { color: #9ca3af; font-size: 14px; }
-        .install { text-align: center; padding: 50px 10%; background: #0f0f16; margin-top: 40px; }
-        footer { text-align: center; padding: 20px; color: #52525b; font-size: 14px; }
+        :root {
+            --bg-obsidian: #050408;
+            --card-obsidian: rgba(14, 11, 22, 0.75);
+            --accent-purple: #9d4edd;
+            --accent-glow: #c77dff;
+            --text-main: #f8f7ff;
+            --text-muted: #938ba1;
+            --border-obsidian: rgba(157, 78, 221, 0.25);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        
+        body {
+            background-color: var(--bg-obsidian);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            /* Текстура и свечение обсидиана */
+            background-image: 
+                radial-gradient(circle at 50% -10%, rgba(157, 78, 221, 0.28) 0%, transparent 60%),
+                radial-gradient(circle at 85% 40%, rgba(90, 24, 154, 0.15) 0%, transparent 45%),
+                linear-gradient(180deg, #050408 0%, #090612 100%);
+        }
+
+        /* Навигация */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+            background: rgba(5, 4, 8, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-obsidian);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        /* Кристалл обсидиана в логотипе */
+        .obsidian-gem {
+            width: 18px;
+            height: 18px;
+            background: linear-gradient(135deg, #e0aaff, #7b2cbf);
+            transform: rotate(45deg);
+            box-shadow: 0 0 15px var(--accent-purple);
+            border-radius: 3px;
+        }
+
+        .nav-menu { display: flex; gap: 30px; }
+        .nav-menu a { color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: 0.2s; }
+        .nav-menu a:hover { color: var(--accent-glow); text-shadow: 0 0 10px rgba(199, 125, 255, 0.5); }
+
+        .nav-download {
+            background: rgba(157, 78, 221, 0.15);
+            border: 1px solid var(--accent-purple);
+            color: var(--accent-glow);
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.25s;
+        }
+        .nav-download:hover {
+            background: var(--accent-purple);
+            color: #fff;
+            box-shadow: 0 0 20px rgba(157, 78, 221, 0.6);
+        }
+
+        /* Главный экран */
+        .hero {
+            text-align: center;
+            padding: 90px 20px 60px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: rgba(157, 78, 221, 0.1);
+            border: 1px solid var(--border-obsidian);
+            border-radius: 4px;
+            color: var(--accent-glow);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            box-shadow: inset 0 0 12px rgba(157, 78, 221, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, #e0aaff, #9d4edd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 25px rgba(157, 78, 221, 0.4));
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 17px;
+            max-width: 580px;
+            margin: 0 auto 36px;
+            line-height: 1.6;
+        }
+
+        .cta-group {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-obsidian {
+            background: linear-gradient(135deg, #7b2cbf 0%, #9d4edd 100%);
+            color: #ffffff;
+            padding: 15px 34px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            border: 1px solid rgba(224, 170, 255, 0.4);
+            box-shadow: 0 8px 30px rgba(123, 44, 191, 0.5);
+            transition: 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-obsidian:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(157, 78, 221, 0.8);
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-main);
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.25s;
+        }
+        .btn-ghost:hover {
+            border-color: var(--accent-purple);
+            background: rgba(157, 78, 221, 0.08);
+        }
+
+        /* Карточки особенностей (Обсидиановые блоки) */
+        .grid-section {
+            max-width: 1050px;
+            margin: 40px auto 80px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .obsidian-card {
+            background: var(--card-obsidian);
+            border: 1px solid var(--border-obsidian);
+            border-radius: 12px;
+            padding: 28px;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .obsidian-card:hover {
+            border-color: var(--accent-glow);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 35px rgba(123, 44, 191, 0.25);
+        }
+
+        /* Неоновая полоска сверху карточки */
+        .obsidian-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-glow), transparent);
+        }
+
+        .card-icon {
+            font-size: 24px;
+            margin-bottom: 14px;
+            color: var(--accent-glow);
+        }
+
+        .obsidian-card h3 {
+            font-size: 19px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .obsidian-card p {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.55;
+        }
+
+        /* Блок установки */
+        .install-box {
+            max-width: 850px;
+            margin: 0 auto 80px;
+            padding: 35px;
+            background: linear-gradient(145deg, rgba(20, 14, 34, 0.9), rgba(9, 6, 16, 0.95));
+            border: 1px solid var(--border-obsidian);
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .install-box h2 { margin-bottom: 16px; font-size: 24px; }
+        .steps {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        .step-item span {
+            color: var(--accent-glow);
+            font-weight: 700;
+            margin-right: 6px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 28px;
+            border-top: 1px solid rgba(157, 78, 221, 0.15);
+            color: #5c546b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+            .hero h1 { font-size: 38px; }
+            .nav-menu { display: none; }
+        }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="logo">Obsidian Client</div>
-        <a href="obsidian-client-1.0.0.jar" class="btn">Скачать v1.0</a>
-    </header>
+    <nav>
+        <a href="#" class="brand">
+            <div class="obsidian-gem"></div>
+            Obsidian
+        </a>
+        <div class="nav-menu">
+            <a href="#features">Модули</a>
+            <a href="#install">Установка</a>
+        </div>
+        <a href="obsidian-client-1.0.0.jar" class="nav-download">v1.0.0 • 1.21.4</a>
+    </nav>
 
     <section class="hero">
+        <div class="pill-badge">◆ Minecraft Fabric 1.21.4</div>
         <h1>Начни путь с <span>Obsidian</span></h1>
-        <p>Плавные кастомные визуалы, динамический прицел, информативный TargetHUD и удобное меню для Minecraft Fabric 1.21.4.</p>
-        <a href="obsidian-client-1.0.0.jar" class="btn">Скачать для 1.21.4 (.jar)</a>
+        <p>Твердый как обсидиан, плавный как портал. Кастомные визуалы, динамический прицел и информативный TargetHUD для максимального комфорта в игре.</p>
+        <div class="cta-group">
+            <a href="obsidian-client-1.0.0.jar" class="btn-obsidian">⬇ Скачать клиент (.jar)</a>
+            <a href="#install" class="btn-ghost">Инструкция</a>
+        </div>
     </section>
 
-    <section class="features">
-        <div class="card">
+    <section class="grid-section" id="features">
+        <div class="obsidian-card">
+            <div class="card-icon">◈</div>
             <h3>Динамический прицел</h3>
-            <p>Плавная анимация расширения при ударах и гибкая настройка размера через ClickGUI.</p>
+            <p>Плавное расширение при каждом ударе и тонкая настройка цвета и размера прямо в меню клиента.</p>
         </div>
-        <div class="card">
+        <div class="obsidian-card">
+            <div class="card-icon">❖</div>
             <h3>TargetHUD</h3>
-            <p>Удобное отображение здоровья и информации о противнике прямо во время PvP.</p>
+            <p>Четкая панель с хитпоинтами и статусом противника в неоново-обсидиановом оформлении.</p>
         </div>
-        <div class="card">
-            <h3>Высокий FPS</h3>
-            <p>Оптимизированный код на базе Fabric 1.21.4 без потери производительности.</p>
-        </div>
-    </section>
-
-    <section class="install">
-        <h2>Как установить?</h2>
-        <p style="color: #a1a1aa; margin-top: 10px;">1. Установите Fabric 1.21.4 и Fabric API &nbsp;|&nbsp; 2. Закиньте файл мода в папку .minecraft/mods</p>
-    </section>
-
-    <footer>
-        © 2026 Obsidian Client by and000. Не является официальным продуктом Mojang.
-    </footer>
-
-</body>
-</html>
+        <div class="obsidian-card">
+            <div class="card-icon">⚡</div>
+            <h3>Оптимизация Fabric</h3>
