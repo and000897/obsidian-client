@@ -3,189 +3,349 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Obsidian Client — 1.21.4</title>
+<title>Obsidian Client — 1.21.4 [BETA]</title>
 <style>
-:root { --bg: #050408; --card: #0e0b16; --purple: #9d4edd; --glow: #c77dff; --text: #f8f7ff; --muted: #938ba1; --border: rgba(157, 78, 221, 0.3); }
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; background-image: radial-gradient(circle at 50% -10%, rgba(157, 78, 221, 0.28) 0%, transparent 60%), linear-gradient(180deg, #050408 0%, #090612 100%); }
-#particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
-nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 8%; background: rgba(5, 4, 8, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
-.brand { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 800; text-transform: uppercase; color: #fff; text-decoration: none; }
-.gem { width: 16px; height: 16px; background: linear-gradient(135deg, #e0aaff, #7b2cbf); transform: rotate(45deg); box-shadow: 0 0 15px var(--purple); border-radius: 3px; }
-.nav-menu { display: flex; gap: 28px; }
-.nav-menu a { color: var(--muted); text-decoration: none; font-size: 14px; cursor: pointer; }
-.nav-menu a:hover { color: var(--glow); }
-.nav-dl { background: rgba(157, 78, 221, 0.15); border: 1px solid var(--purple); color: var(--glow); padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; text-decoration: none; }
-.hero { position: relative; z-index: 1; text-align: center; padding: 80px 20px 50px; max-width: 850px; margin: 0 auto; }
-.badge { display: inline-block; padding: 6px 14px; background: rgba(157, 78, 221, 0.12); border: 1px solid var(--border); border-radius: 4px; color: var(--glow); font-size: 12px; font-weight: 700; margin-bottom: 20px; }
-.hero h1 { font-size: 52px; font-weight: 900; margin-bottom: 18px; }
-.hero h1 span { color: var(--glow); }
-.hero p { color: var(--muted); font-size: 17px; max-width: 560px; margin: 0 auto 32px; line-height: 1.6; }
-.cta { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
-.btn-main { background: linear-gradient(135deg, #7b2cbf, #9d4edd); color: #fff; padding: 14px 32px; border-radius: 8px; font-size: 15px; font-weight: 700; text-decoration: none; box-shadow: 0 8px 25px rgba(123, 44, 191, 0.5); transition: 0.2s; }
-.btn-main:hover { transform: translateY(-2px); }
-.btn-ghost { background: rgba(255,255,255,0.04); color: #fff; padding: 14px 28px; border-radius: 8px; font-size: 15px; font-weight: 600; border: 1px solid rgba(255,255,255,0.15); cursor: pointer; }
-.btn-ghost:hover { border-color: var(--purple); }
-.grid { position: relative; z-index: 1; max-width: 1000px; margin: 30px auto 70px; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 26px; }
-.card h3 { font-size: 18px; margin: 10px 0 8px; }
-.card p { color: var(--muted); font-size: 14px; }
-.gui-wrap { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto 80px; padding: 0 20px; }
-.sec-head { text-align: center; margin-bottom: 28px; }
-.sec-head h2 { font-size: 30px; margin-bottom: 6px; }
-.sec-head span { color: var(--glow); }
-.sec-head p { color: var(--muted); font-size: 14px; }
-.clickgui { background: #0a0811; border: 1px solid var(--border); border-radius: 16px; display: grid; grid-template-columns: 210px 1fr; overflow: hidden; font-family: Consolas, monospace; }
-.gui-left { background: #07050c; border-right: 1px solid var(--border); padding: 20px 14px; }
-.tab-btn { width: 100%; padding: 11px 14px; margin-bottom: 6px; border-radius: 8px; border: none; background: transparent; color: var(--muted); font-size: 14px; font-weight: 600; cursor: pointer; text-align: left; }
-.tab-btn.active { background: linear-gradient(90deg, #7b2cbf, #9d4edd); color: #fff; }
-.gui-right { padding: 22px; }
-.gui-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 10px; flex-wrap: wrap; }
-.gui-search { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; color: #fff; outline: none; }
-.mod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
-.mod-item { background: #120e1c; border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
-.mod-item h4 { font-size: 15px; margin-bottom: 3px; }
-.mod-item p { font-size: 12px; color: var(--muted); }
-.toggle { width: 40px; height: 22px; background: #211a30; border-radius: 99px; position: relative; transition: 0.2s; flex-shrink: 0; }
-.toggle::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #938ba1; transition: 0.2s; }
-.mod-item.on .toggle { background: var(--purple); }
-.mod-item.on .toggle::after { transform: translateX(18px); background: #fff; }
-.modal-bg { position: fixed; inset: 0; background: rgba(5,4,8,0.85); display: none; justify-content: center; align-items: center; padding: 20px; z-index: 999; }
-.modal-bg.open { display: flex; }
-.modal { background: #0d0a16; border: 1px solid var(--purple); border-radius: 14px; max-width: 520px; width: 100%; padding: 26px; position: relative; }
-.close-btn { position: absolute; top: 14px; right: 14px; background: rgba(255,255,255,0.08); border: none; color: #fff; width: 30px; height: 30px; border-radius: 6px; cursor: pointer; }
-.step { background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 12px; border-radius: 8px; margin-bottom: 10px; font-size: 13px; color: var(--muted); }
-.step b { color: #fff; display: block; margin-bottom: 3px; }
-code { background: rgba(157, 78, 221, 0.2); color: var(--glow); padding: 2px 6px; border-radius: 4px; }
-footer { text-align: center; padding: 24px; border-top: 1px solid var(--border); color: #5c546b; font-size: 13px; }
-@media (max-width: 750px) { .hero h1 { font-size: 34px; } .nav-menu { display: none; } .clickgui { grid-template-columns: 1fr; } }
-</style>
-</head>
+  :root {
+    --bg: #040307;
+    --card: rgba(15, 11, 24, 0.75);
+    --purple: #9d4edd;
+    --glow: #c77dff;
+    --text: #f8f7ff;
+    --muted: #938ba1;
+    --border: rgba(157, 78, 221, 0.25);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image: 
+      radial-gradient(circle at 50% -5%, rgba(157, 78, 221, 0.35) 0%, transparent 55%),
+      radial-gradient(circle at 85% 40%, rgba(123, 44, 191, 0.15) 0%, transparent 45%),
+      linear-gradient(rgba(157, 78, 221, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(157, 78, 221, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+  }
 
- </style>
-</head>
+  /* Угловая лента BETA */
+  .beta-ribbon {
+    position: fixed;
+    top: 22px;
+    left: -34px;
+    width: 135px;
+    background: linear-gradient(90deg, #7b2cbf, #c77dff);
+    color: #fff;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    padding: 5px 0;
+    transform: rotate(-45deg);
+    z-index: 1000;
+    box-shadow: 0 0 20px rgba(199, 125, 255, 0.6);
+    pointer-events: none;
+    text-transform: uppercase;
+  }
+
+  #particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 8%;
+    background: rgba(4, 3, 7, 0.75);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 900; text-transform: uppercase; color: #fff; text-decoration: none; letter-spacing: 0.5px; }
+  .gem { width: 16px; height: 16px; background: linear-gradient(135deg, #e0aaff, #7b2cbf); transform: rotate(45deg); box-shadow: 0 0 18px var(--glow); border-radius: 3px; }
+  .beta-pill { font-size: 10px; background: rgba(199, 125, 255, 0.15); border: 1px solid var(--glow); color: var(--glow); padding: 2px 7px; border-radius: 4px; letter-spacing: 1px; }
+
+  .nav-menu { display: flex; gap: 28px; }
+  .nav-menu a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; cursor: pointer; transition: 0.2s; }
+  .nav-menu a:hover { color: #fff; text-shadow: 0 0 10px var(--glow); }
+  .nav-dl { background: rgba(157, 78, 221, 0.15); border: 1px solid var(--purple); color: var(--glow); padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; transition: 0.2s; }
+  .nav-dl:hover { background: var(--purple); color: #fff; box-shadow: 0 0 15px rgba(157, 78, 221, 0.5); }
+
+  .hero { position: relative; z-index: 1; text-align: center; padding: 85px 20px 55px; max-width: 850px; margin: 0 auto; }
+  .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; background: rgba(157, 78, 221, 0.12); border: 1px solid var(--border); border-radius: 99px; color: var(--glow); font-size: 12px; font-weight: 700; margin-bottom: 22px; box-shadow: 0 0 20px rgba(157, 78, 221, 0.15); }
+  .hero h1 { font-size: 56px; font-weight: 900; margin-bottom: 18px; line-height: 1.1; letter-spacing: -1px; }
+  .hero h1 span { background: linear-gradient(90deg, #e0aaff, #9d4edd); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero p { color: var(--muted); font-size: 17px; max-width: 580px; margin: 0 auto 34px; line-height: 1.6; }
+
+  .cta { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .btn-main { background: linear-gradient(135deg, #7b2cbf, #9d4edd); color: #fff; padding: 14px 32px; border-radius: 10px; font-size: 15px; font-weight: 700; text-decoration: none; box-shadow: 0 8px 25px rgba(123, 44, 191, 0.5); transition: 0.25s; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-main:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(157, 78, 221, 0.7); }
+  .btn-ghost { background: rgba(255,255,255,0.04); backdrop-filter: blur(8px); color: #fff; padding: 14px 28px; border-radius: 10px; font-size: 15px; font-weight: 600; border: 1px solid rgba(255,255,255,0.15); cursor: pointer; transition: 0.2s; }
+  .btn-ghost:hover { border-color: var(--glow); background: rgba(157, 78, 221, 0.1); }
+
+  .grid { position: relative; z-index: 1; max-width: 1000px; margin: 20px auto 70px; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .card { background: var(--card); backdrop-filter: blur(12px); border: 1px solid var(--border); border-radius: 16px; padding: 28px; transition: 0.3s; }
+  .card:hover { transform: translateY(-4px); border-color: var(--glow); box-shadow: 0 10px 30px rgba(157, 78, 221, 0.15); }
+  .card h3 { font-size: 18px; margin: 12px 0 8px; }
+  .card p { color: var(--muted); font-size: 14px; line-height: 1.5; }
+
+  /* Живой предпросмотр TargetHUD */
+  .hud-preview-sec { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto 80px; padding: 0 20px; }
+  .hud-stage { background: linear-gradient(145deg, rgba(16, 12, 26, 0.9), rgba(8, 6, 14, 0.95)); border: 1px solid var(--border); border-radius: 18px; padding: 36px; display: flex; flex-direction: column; align-items: center; gap: 24px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); }
+  .target-hud { background: rgba(12, 9, 18, 0.92); border: 1px solid var(--purple); border-radius: 14px; padding: 14px 18px; width: 310px; display: flex; align-items: center; gap: 14px; box-shadow: 0 0 25px rgba(157, 78, 221, 0.35); transition: 0.3s; }
+  .steve-head { width: 46px; height: 46px; border-radius: 8px; background: #8d5b3c; position: relative; overflow: hidden; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.2); }
+  .steve-head::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 12px; background: #2c1e16; }
+  .steve-head::after { content: ''; position: absolute; top: 20px; left: 8px; width: 30px; height: 6px; background: linear-gradient(90deg, #fff 0%, #4338ca 33%, transparent 33%, transparent 66%, #4338ca 66%, #fff 100%); }
+  .hud-info { flex: 1; }
+  .hud-name { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+  .hp-bar-bg { width: 100%; height: 10px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; }
+  .hp-bar-fill { width: 78%; height: 100%; background: var(--purple); border-radius: 99px; transition: 0.3s; box-shadow: 0 0 12px var(--purple); }
+  .hud-controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .theme-btn { background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--text); padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+  .theme-btn:hover { border-color: var(--glow); background: rgba(157, 78, 221, 0.15); }
+
+  /* ClickGUI */
+  .gui-wrap { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto 80px; padding: 0 20px; }
+  .sec-head { text-align: center; margin-bottom: 28px; }
+  .sec-head h2 { font-size: 32px; font-weight: 800; margin-bottom: 6px; }
+  .sec-head span { color: var(--glow); }
+  .sec-head p { color: var(--muted); font-size: 14px; }
+  .clickgui { background: rgba(10, 8, 17, 0.85); backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: 18px; display: grid; grid-template-columns: 210px 1fr; overflow: hidden; font-family: Consolas, monospace; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); }
+  .gui-left { background: rgba(7, 5, 12, 0.9); border-right: 1px solid var(--border); padding: 20px 14px; }
+  .tab-btn { width: 100%; padding: 11px 14px; margin-bottom: 6px; border-radius: 8px; border: none; background: transparent; color: var(--muted); font-size: 14px; font-weight: 600; cursor: pointer; text-align: left; transition: 0.2s; }
+  .tab-btn:hover { color: #fff; background: rgba(255,255,255,0.03); }
+  .tab-btn.active { background: linear-gradient(90deg, #7b2cbf, #9d4edd); color: #fff; box-shadow: 0 4px 15px rgba(123, 44, 191, 0.4); }
+  .gui-right { padding: 22px; }
+  .gui-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 10px; flex-wrap: wrap; }
+  .gui-search { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; color: #fff; outline: none; transition: 0.2s; }
+  .gui-search:focus { border-color: var(--glow); }
+  .mod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .mod-item { background: #120e1c; border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: 0.2s; }
+  .mod-item:hover { border-color: rgba(199, 125, 255, 0.5); }
+  .mod-item h4 { font-size: 15px; margin-bottom: 3px; }
+  .mod-item p { font-size: 12px; color: var(--muted); }
+  .toggle { width: 40px; height: 22px; background: #211a30; border-radius: 99px; position: relative; transition: 0.2s; flex-shrink: 0; }
+  .toggle::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #938ba1; transition: 0.2s; }
+  .mod-item.on .toggle { background: var(--purple); box-shadow: 0 0 10px rgba(157, 78, 221, 0.5); }
+  .mod-item.on .toggle::after { transform: translateX(18px); background: #fff; }
+
+  .modal-bg { position: fixed; inset: 0; background: rgba(5,4,8,0.85); backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; padding: 20px; z-index: 999; }
+  .modal-bg.open { display: flex; }
 <body>
-   
+
+<div class="beta-ribbon">BETA 1.0</div>
 <canvas id="particles"></canvas>
 
 <nav>
-    <a href="#" class="brand"><div class="gem"></div>Obsidian</a>
-    <div class="nav-menu">
-        <a href="#features">Модули</a>
-        <a href="#clickgui">Меню клиента</a>
-        <a onclick="document.getElementById('modal').classList.add('open')">Инструкция</a>
-    </div>
-    <a href="obsidian-client-1.0.0.jar" download class="nav-dl">v1.0.0 • 1.21.4</a>
+  <a href="#" class="brand">
+    <div class="gem"></div>
+    Obsidian
+    <span class="beta-pill">BETA</span>
+  </a>
+  <div class="nav-menu">
+    <a href="#features">Модули</a>
+    <a href="#hud-preview">TargetHUD</a>
+    <a href="#clickgui">Меню клиента</a>
+    <a onclick="document.getElementById('modal').classList.add('open')">Инструкция</a>
+  </div>
+  <a href="obsidian-client-1.0.0.jar" download class="nav-dl">v1.0-beta • 1.21.4</a>
 </nav>
 
 <section class="hero">
-    <div class="badge">✦ Minecraft Fabric 1.21.4</div>
-    <h1>Начни путь с <span>Obsidian</span></h1>
-    <p>Твердый как обсидиан, плавный как портал. Кастомные визуалы, динамический прицел и информативный TargetHUD для максимального комфорта в игре.</p>
-    <div class="cta">
-        <a href="obsidian-client-1.0.0.jar" download class="btn-main">⬇ Скачать клиент (.jar)</a>
-        <button class="btn-ghost" onclick="document.getElementById('modal').classList.add('open')">📖 Инструкция</button>
-    </div>
+  <div class="badge">✦ Minecraft Fabric 1.21.4 • Public Beta</div>
+  <h1>Начни путь с <span>Obsidian</span></h1>
+  <p>Твердый как обсидиан, плавный как портал. Кастомные визуалы, динамический прицел и информативный TargetHUD для максимального комфорта в игре.</p>
+  <div class="cta">
+    <a href="obsidian-client-1.0.0.jar" download class="btn-main">⬇ Скачать Beta (.jar)</a>
+    <button class="btn-ghost" onclick="document.getElementById('modal').classList.add('open')">📖 Инструкция</button>
+  </div>
 </section>
 
 <section class="grid" id="features">
-    <div class="card"><div style="color:var(--glow);font-size:22px;">❖</div><h3>Динамический прицел</h3><p>Плавное расширение при каждом ударе и тонкая настройка цвета и размера прямо в меню клиента.</p></div>
-    <div class="card"><div style="color:var(--glow);font-size:22px;">✦</div><h3>TargetHUD</h3><p>Четкая панель с хитпоинтами и статусом противника в неоново-обсидиановом оформлении.</p></div>
-    <div class="card"><div style="color:var(--glow);font-size:22px;">⚡</div><h3>Оптимизация Fabric</h3><p>Минимальная нагрузка на систему и встроенный FPS Boost для стабильных кадров в любых замесах.</p></div>
+  <div class="card">
+    <div style="color:var(--glow);font-size:24px;">❖</div>
+    <h3>Динамический прицел</h3>
+    <p>Плавное расширение при каждом ударе и тонкая настройка цвета и размера прямо в меню клиента.</p>
+  </div>
+  <div class="card">
+    <div style="color:var(--glow);font-size:24px;">✦</div>
+    <h3>TargetHUD</h3>
+    <p>Четкая панель с хитпоинтами и статусом противника в неоново-обсидиановом оформлении.</p>
+  </div>
+  <div class="card">
+    <div style="color:var(--glow);font-size:24px;">⚡</div>
+    <h3>Оптимизация Fabric</h3>
+    <p>Минимальная нагрузка на систему и встроенный FPS Boost для стабильных кадров в любых замесах.</p>
+  </div>
+</section>
+
+<section class="hud-preview-sec" id="hud-preview">
+  <div class="sec-head">
+    <h2>Настрой свой <span>TargetHUD</span></h2>
+    <p>Попробуй переключить акцентный цвет или проверить анимацию получения урона</p>
+  </div>
+  <div class="hud-stage">
+    <div class="target-hud" id="hud-box">
+      <div class="steve-head"></div>
+      <div class="hud-info">
+        <div class="hud-name">
+          <span>Player_1337</span>
+          <span id="hp-text" style="color:var(--glow);">15.6 HP</span>
+        </div>
+        <div class="hp-bar-bg">
+          <div class="hp-bar-fill" id="hp-bar"></div>
+        </div>
+      </div>
+    </div>
+    <div class="hud-controls">
+      <button class="theme-btn" onclick="setHudColor('#9d4edd', '#c77dff')">🟣 Obsidian</button>
+      <button class="theme-btn" onclick="setHudColor('#0284c7', '#38bdf8')">🔵 Diamond</button>
+      <button class="theme-btn" onclick="setHudColor('#e11d48', '#fb7185')">🔴 Crimson</button>
+      <button class="theme-btn" onclick="simulateHit()">⚔️ Ударить цель</button>
+    </div>
+  </div>
 </section>
 
 <section class="gui-wrap" id="clickgui">
-    <div class="sec-head">
-        <h2>Внутриигровое меню <span>Obsidian Visual</span></h2>
-        <p>Потыкай по категориям и переключателям, чтобы посмотреть как клиент выглядит в игре</p>
+  <div class="sec-head">
+    <h2>Внутриигровое меню <span>Obsidian Visual</span></h2>
+    <p>Потыкай по категориям и переключателям, чтобы посмотреть как клиент выглядит в игре</p>
+  </div>
+  <div class="clickgui">
+    <div class="gui-left">
+      <div style="margin-bottom:20px;padding-left:8px;">
+        <b style="font-size:18px;display:block;">Obsidian</b>
+        <small style="color:var(--glow);">Visual v1.0-beta</small>
+      </div>
+      <div style="font-size:11px;color:#6b627d;margin-bottom:10px;padding-left:8px;">ФУНКЦИИ</div>
+      <button class="tab-btn active" onclick="setTab('Visuals', this)">● Visuals</button>
+      <button class="tab-btn" onclick="setTab('Interface', this)">❖ Interface</button>
+      <button class="tab-btn" onclick="setTab('Helper', this)">✦ Helper</button>
+      <button class="tab-btn" onclick="setTab('Other', this)">⚙ Other</button>
     </div>
-    <div class="clickgui">
-        <div class="gui-left">
-            <div style="margin-bottom:20px;padding-left:8px;"><b style="font-size:18px;display:block;">Obsidian</b><small style="color:var(--glow);">Visual v1.0</small></div>
-            <div style="font-size:11px;color:#6b627d;margin-bottom:10px;padding-left:8px;">ФУНКЦИИ</div>
-            <button class="tab-btn active" onclick="setTab('Visuals', this)">● Visuals</button>
-            <button class="tab-btn" onclick="setTab('Interface', this)">❖ Interface</button>
-            <button class="tab-btn" onclick="setTab('Helper', this)">✦ Helper</button>
-            <button class="tab-btn" onclick="setTab('Other', this)">⚙ Other</button>
-        </div>
-        <div class="gui-right">
-            <div class="gui-top">
-                <div style="font-size:18px;font-weight:700;">● <span id="cat-title">Visuals</span></div>
-                <input type="text" id="search" class="gui-search" placeholder="Поиск..." oninput="render()">
-            </div>
-            <div class="mod-grid" id="mod-grid"></div>
-        </div>
+    <div class="gui-right">
+      <div class="gui-top">
+        <div style="font-size:18px;font-weight:700;">● <span id="cat-title">Visuals</span></div>
+        <input type="text" id="search" class="gui-search" placeholder="Поиск..." oninput="render()">
+      </div>
+      <div class="mod-grid" id="mod-grid"></div>
     </div>
+  </div>
 </section>
 
-<footer>Obsidian Client v1.0.0 • Создано для Minecraft Fabric 1.21.4</footer>
+<footer>Obsidian Client v1.0.0-beta • Создано для Minecraft Fabric 1.21.4</footer>
+
 <div class="modal-bg" id="modal" onclick="if(event.target.id==='modal')this.classList.remove('open')">
-    <div class="modal">
-        <button class="close-btn" onclick="document.getElementById('modal').classList.remove('open')">✕</button>
-        <h2 style="margin-bottom:6px;">Как установить Obsidian</h2>
-        <p style="color:var(--muted);font-size:13px;margin-bottom:16px;">Установка на Minecraft 1.21.4 занимает меньше минуты:</p>
-        <div class="step"><b>1. Установи Fabric 1.21.4</b>Выбери версию <code>Fabric 1.21.4</code> в лаунчере и положи <code>Fabric API</code> в папку модов.</div>
-        <div class="step"><b>2. Скачай клиент</b>Нажми кнопку «Скачать клиент (.jar)», чтобы загрузить <code>obsidian-client-1.0.0.jar</code>.</div>
-        <div class="step"><b>3. Перемести в папку mods</b>Нажми <code>Win + R</code>, впиши <code>%appdata%\.minecraft\mods</code> и закинь туда файл.</div>
-        <div class="step"><b>4. Запусти игру</b>Зайди в Minecraft 1.21.4 и нажми <code>Right Shift</code>, чтобы открыть меню визуалов!</div>
-        <a href="obsidian-client-1.0.0.jar" download class="btn-main" style="width:100%;justify-content:center;margin-top:8px;">⬇ Скачать obsidian-client-1.0.0.jar</a>
-    </div>
+  <div class="modal">
+    <button class="close-btn" onclick="document.getElementById('modal').classList.remove('open')">✕</button>
+    <h2 style="margin-bottom:6px;">Как установить Obsidian</h2>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:16px;">Установка на Minecraft 1.21.4 занимает меньше минуты:</p>
+    <div class="step"><b>1. Установи Fabric 1.21.4</b>Выбери версию <code>Fabric 1.21.4</code> в лаунчере и положи <code>Fabric API</code> в папку модов.</div>
+    <div class="step"><b>2. Скачай клиент</b>Нажми кнопку «Скачать Beta (.jar)», чтобы загрузить <code>obsidian-client-1.0.0.jar</code>.</div>
+    <div class="step"><b>3. Перемести в папку mods</b>Нажми <code>Win + R</code>, впиши <code>%appdata%\.minecraft\mods</code> и закинь туда файл.</div>
+    <div class="step"><b>4. Запусти игру</b>Зайди в Minecraft 1.21.4 и нажми <code>Right Shift</code>, чтобы открыть меню визуалов!</div>
+    <a href="obsidian-client-1.0.0.jar" download class="btn-main" style="width:100%;justify-content:center;margin-top:8px;">⬇ Скачать obsidian-client-1.0.0.jar</a>
+  </div>
 </div>
 
 <script>
-const data = {
+  const data = {
     Visuals: [
-        { n: "Ambience", d: "Небо и туман в мире", on: true },
-        { n: "China Hat", d: "Неоновый конус (F5)", on: true },
-        { n: "Jump Circles", d: "Жирные кольца прыжка", on: true },
-        { n: "Trails", d: "Неоновый шлейф", on: true },
-        { n: "ViewModel", d: "Красивая позиция рук", on: true },
-        { n: "FPS Boost", d: "Оптимизация +30 FPS", on: true }
+      { n: "Ambience", d: "Небо и туман в мире", on: true },
+      { n: "China Hat", d: "Неоновый конус (F5)", on: true },
+      { n: "Jump Circles", d: "Жирные кольца прыжка", on: true },
+      { n: "Trails", d: "Неоновый шлейф", on: true },
+      { n: "ViewModel", d: "Красивая позиция рук", on: true },
+      { n: "FPS Boost", d: "Оптимизация +30 FPS", on: true }
     ],
     Interface: [
-        { n: "TargetHUD", d: "Панель здоровья противника", on: true },
-        { n: "Dynamic Crosshair", d: "Динамический прицел", on: true },
-        { n: "Watermark", d: "Логотип Obsidian на экране", on: true }
+      { n: "TargetHUD", d: "Панель здоровья противника", on: true },
+      { n: "Dynamic Crosshair", d: "Динамический прицел", on: true },
+      { n: "Watermark", d: "Логотип Obsidian на экране", on: true }
     ],
     Helper: [
-        { n: "AutoSprint", d: "Автоматический бег", on: true },
-        { n: "Zoom", d: "Плавное приближение камеры", on: true }
+      { n: "AutoSprint", d: "Автоматический бег", on: true },
+      { n: "Zoom", d: "Плавное приближение камеры", on: true }
     ],
     Other: [
-        { n: "NoHurtCam", d: "Убирает тряску при уроне", on: true },
-        { n: "FullBright", d: "Максимальная яркость", on: true }
+      { n: "NoHurtCam", d: "Убирает тряску при уроне", on: true },
+      { n: "FullBright", d: "Максимальная яркость", on: true }
     ]
-};
-let cur = 'Visuals';
-function setTab(c, btn) {
-    cur = c; document.getElementById('cat-title').textContent = c;
+  };
+
+  let cur = 'Visuals';
+  function setTab(c, btn) {
+    cur = c;
+    document.getElementById('cat-title').textContent = c;
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active'); render();
-}
-function render() {
+    btn.classList.add('active');
+    render();
+  }
+
+  function render() {
     const g = document.getElementById('mod-grid'), q = document.getElementById('search').value.toLowerCase();
     g.innerHTML = '';
     data[cur].filter(m => m.n.toLowerCase().includes(q) || m.d.toLowerCase().includes(q)).forEach(m => {
-        const el = document.createElement('div');
-        el.className = 'mod-item' + (m.on ? ' on' : '');
-        el.innerHTML = `<div><h4>${m.n}</h4><p>${m.d}</p></div><div class="toggle"></div>`;
-        el.onclick = () => { m.on = !m.on; render(); };
-        g.appendChild(el);
+      const el = document.createElement('div');
+      el.className = 'mod-item' + (m.on ? ' on' : '');
+      el.innerHTML = `<div><h4>${m.n}</h4><p>${m.d}</p></div><div class="toggle"></div>`;
+      el.onclick = () => { m.on = !m.on; render(); };
+      g.appendChild(el);
     });
-}
-const cv = document.getElementById('particles'), cx = cv.getContext('2d');
-let pts = [];
-function init() {
-    cv.width = innerWidth; cv.height = innerHeight;
-    pts = Array.from({length: 35}, () => ({ x: Math.random()*cv.width, y: Math.random()*cv.height, s: Math.random()*2+0.6, vy: Math.random()*0.4+0.15 }));
-}
-function loop() {
+  }
+
+  let currentHp = 15.6;
+  function setHudColor(main, glow) {
+    const box = document.getElementById('hud-box');
+    const bar = document.getElementById('hp-bar');
+    const text = document.getElementById('hp-text');
+    box.style.borderColor = main;
+    box.style.boxShadow = `0 0 25px ${main}55`;
+    bar.style.background = main;
+    bar.style.boxShadow = `0 0 12px ${glow}`;
+    text.style.color = glow;
+  }
+
+  function simulateHit() {
+    currentHp = currentHp <= 4 ? 20.0 : +(currentHp - 3.8).toFixed(1);
+    document.getElementById('hp-text').textContent = currentHp + ' HP';
+    document.getElementById('hp-bar').style.width = (currentHp / 20 * 100) + '%';
+    const box = document.getElementById('hud-box');
+    box.style.transform = 'scale(0.96)';
+    setTimeout(() => box.style.transform = 'scale(1)', 120);
+  }
+
+  const cv = document.getElementById('particles'), cx = cv.getContext('2d');
+  let pts = [];
+  function init() {
+    cv.width = innerWidth;
+    cv.height = innerHeight;
+    pts = Array.from({length: 40}, () => ({
+      x: Math.random()*cv.width,
+      y: Math.random()*cv.height,
+      s: Math.random()*2+0.6,
+      vy: Math.random()*0.4+0.15
+    }));
+  }
+  function loop() {
     cx.clearRect(0, 0, cv.width, cv.height);
-    pts.forEach(p => { p.y -= p.vy; if (p.y < 0) p.y = cv.height; cx.fillStyle = 'rgba(199,125,255,0.35)'; cx.beginPath(); cx.arc(p.x, p.y, p.s, 0, 6.28); cx.fill(); });
+    pts.forEach(p => {
+      p.y -= p.vy;
+      if (p.y < 0) p.y = cv.height;
+      cx.fillStyle = 'rgba(199,125,255,0.35)';
+      cx.beginPath();
+      cx.arc(p.x, p.y, p.s, 0, 6.28);
+      cx.fill();
+    });
     requestAnimationFrame(loop);
-}
-addEventListener('resize', init); init(); loop(); render();
+  }
+  addEventListener('resize', init);
+  init();
+  loop();
+  render();
 </script>
+
 </body>
 </html>
 
