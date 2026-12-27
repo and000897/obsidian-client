@@ -83,7 +83,6 @@
   .btn-main:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(157, 78, 221, 0.7); }
   .btn-ghost { background: rgba(255,255,255,0.04); backdrop-filter: blur(8px); color: #fff; padding: 14px 28px; border-radius: 10px; font-size: 15px; font-weight: 600; border: 1px solid rgba(255,255,255,0.15); cursor: pointer; transition: 0.2s; }
   .btn-ghost:hover { border-color: var(--glow); background: rgba(157, 78, 221, 0.1); }
-
   .grid { position: relative; z-index: 1; max-width: 1000px; margin: 20px auto 70px; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
   .card { background: var(--card); backdrop-filter: blur(12px); border: 1px solid var(--border); border-radius: 16px; padding: 28px; transition: 0.3s; }
   .card:hover { transform: translateY(-4px); border-color: var(--glow); box-shadow: 0 10px 30px rgba(157, 78, 221, 0.15); }
@@ -132,6 +131,20 @@
 
   .modal-bg { position: fixed; inset: 0; background: rgba(5,4,8,0.85); backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; padding: 20px; z-index: 999; }
   .modal-bg.open { display: flex; }
+  .modal { background: #0d0a16; border: 1px solid var(--purple); border-radius: 16px; max-width: 520px; width: 100%; padding: 28px; position: relative; box-shadow: 0 0 40px rgba(157, 78, 221, 0.3); }
+  .close-btn { position: absolute; top: 14px; right: 14px; background: rgba(255,255,255,0.08); border: none; color: #fff; width: 30px; height: 30px; border-radius: 6px; cursor: pointer; }
+  .step { background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 12px; border-radius: 8px; margin-bottom: 10px; font-size: 13px; color: var(--muted); }
+  .step b { color: #fff; display: block; margin-bottom: 3px; }
+  code { background: rgba(157, 78, 221, 0.2); color: var(--glow); padding: 2px 6px; border-radius: 4px; }
+  footer { text-align: center; padding: 28px; border-top: 1px solid var(--border); color: #5c546b; font-size: 13px; position: relative; z-index: 1; }
+
+  @media (max-width: 750px) {
+    .hero h1 { font-size: 36px; }
+    .nav-menu { display: none; }
+    .clickgui { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
 <body>
 
 <div class="beta-ribbon">BETA 1.0</div>
